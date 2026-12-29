@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semak Tugasan Kokurikulum 2027</title>
+<meta name="claude:search" content="Aplikasi semakan tugasan kokurikulum untuk guru. Pilih nama untuk melihat jawatan, senarai tugas dan tarikh aktiviti, atau layari unit dan takwim tahunan.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#5b6784;--line:#dbe2ef;--blue:#12337a;--gold:#ffc20e;--soft:#fff5d1}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1426;--card:#17203a;--ink:#e8edf8;--mute:#9daac8;--line:#2b3658;--blue:#8fb0ff;--soft:#3a3115}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#12337a;color:#fff;padding:20px 16px;border-bottom:6px solid var(--gold)}
+.w{max-width:760px;margin:0 auto}h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+main{padding:16px}nav{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+button,input{font:inherit;color:inherit}nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14213d;font-weight:700}
+input{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+h2{font-size:1.15rem;margin:18px 0 0}h3{margin:0;font-size:1rem}.c{color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.names button{display:block;width:100%;text-align:left;background:var(--card);border:0;border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer}
+details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600}li{margin:3px 0}ol,ul{padding-left:22px;margin:8px 0}
+.note{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+a.u{color:var(--blue);cursor:pointer;text-decoration:underline}
+</style></head><body>
+<header><div class="w"><h1>Semak Tugasan Kokurikulum 2027</h1><p>SK Sungai Haji Dorani</p></div></header>
+<main class="w">
+<nav id="nav"></nav><div id="view"></div>
+</main>
+<script>
+const D={"N": {"suhaimi": "Tn. Hj. Suhaimi bin Mohamad", "rohaizah": "Pn. Siti Rohaizah binti Mohammad Anuar", "zaki": "Tn. Hj. Md Zaki bin Muda", "hafizul": "En. Mohd Hafizul Fahmi bin Mohd Ishak", "qhairun": "Pn. Qhairun Nisa binti Mohamed Zaki", "shahril": "En. Mohammad Shahril bin Shahari", "shafiq": "En. Mohd Shafiq Shauqee bin Abd Hakim", "hairul": "En. Hairul Nizam bin Mhd Noh", "suraya": "Pn. Siti Suraya binti Hassan", "rossaidah": "Pn. Rossaidah binti Suaid", "fasihah": "Pn. Fasihah binti Che Wil", "hamiza": "Pn. Nursyaiyidatul Hamiza binti Mohd Nasir", "aiman": "En. Muhammad Aiman bin Mohd Yazam", "maizatul": "Pn. Maizatul Azna binti Ahmad Puad", "liyana": "Cik Nur Liyana binti Mohmad Rusli", "zubaiyah": "Pn. Zubaiyah binti Kadir", "maria": "Pn. Maria Ulfa binti Mohd Zajuli", "mulian": "Pn. Mulian Sulaila binti Abdul Halim", "hafizah": "Pn. Nurul Hafizah binti Mohd Sharif", "shamsi": "En. Shamsi Insani bin Osman Wahid", "marsita": "Pn. Marsita binti Abdullah", "madiha": "Pn. Siti Madiha binti Mohd Mahfoz", "diana": "Pn. Diana binti Hassan", "fatin": "Pn. Fatin Zulaikha binti Mohd Fathi", "noorka": "Pn. Noorkamaliah binti Othman", "ummu": "Pn. Ummu A'qilah binti Musanif", "jamsari": "En. Jamsari bin Mardi", "farah": "Pn. Farah Farhana binti Ayob", "ain": "Pn. Ain Zubaidah binti Hamidi", "marlissa": "Cik Nur Marlissa Syazana binti Muhammad Asri", "rozita": "Pn. Rozita binti Dahalan", "norawanis": "Pn. Norawanis binti Zainal Abidin", "syahniza": "Pn. Nour Syahniza binti Jamil", "noraini": "Pn. Noraini binti Abdul Jalil", "azlina": "Pn. Nor Azlina binti Safie"}, "R": {"suhaimi": [{"c": "Jawatankuasa Utama", "t": "Pengerusi (Guru Besar)", "d": null, "note": null}], "rohaizah": [{"c": "Jawatankuasa Utama", "t": "Timbalan Pengerusi (PK Kokurikulum)", "d": "pk", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "zaki": [{"c": "Jawatankuasa Utama", "t": "Naib Pengerusi I (PK Kurikulum)", "d": null, "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "hafizul": [{"c": "Jawatankuasa Utama", "t": "Naib Pengerusi II (PK HEM)", "d": null, "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "qhairun": [{"c": "Jawatankuasa Utama", "t": "Setiausaha Kokurikulum", "d": null, "note": null}, {"c": "Jawatankuasa Utama", "t": "Pentaksiran PAJSK", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Pemantauan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Ketua · Sofbol", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Ketua · Sofbol (MSS)", "d": "pengiring", "note": null}], "shahril": [{"c": "Jawatankuasa Utama", "t": "Setiausaha Sukan Sekolah", "d": null, "note": null}, {"c": "Jawatankuasa Utama", "t": "Data IKEPS", "d": null, "note": null}, {"c": "Penyelaras", "t": "Penyelaras Badan Beruniform", "d": "penyelaras", "note": null}, {"c": "Jawatankuasa Utama", "t": "Guru Merentas Desa (MSS)", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Ketua · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Sofbol", "d": "permainan", "note": null}], "shafiq": [{"c": "Jawatankuasa Utama", "t": "Penolong Setiausaha Kokurikulum", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Pemantauan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Sofbol", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Ketua · Kriket (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "hairul": [{"c": "Jawatankuasa Utama", "t": "Penolong Setiausaha Kokurikulum", "d": null, "note": null}, {"c": "Jawatankuasa Utama", "t": "Setiausaha Sukan Sekolah / Penolong SU Sukan", "d": null, "note": null}, {"c": "Jawatankuasa Utama", "t": "Penyelaras Pasukan Elit Sekolah", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Ragbi Rimau", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Penolong · Ragbi Rimau (MSS)", "d": "pengiring", "note": null}], "suraya": [{"c": "Jawatankuasa Utama", "t": "Perkhemahan Sekolah (Setiausaha & Ketua AJK)", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Sofbol", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Olahraga dan Balapan (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "rossaidah": [{"c": "Jawatankuasa Utama", "t": "Pemantauan (Setiausaha JK Induk)", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Pemantauan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Ragbi Rimau", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Ragbi Rimau (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "fasihah": [{"c": "Penyelaras", "t": "Penyelaras Kelab & Persatuan", "d": "penyelaras", "note": null}, {"c": "Kelab & Persatuan", "t": "Guru Penasihat STEM", "d": "penasihat", "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Sofbol", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Sofbol (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "hamiza": [{"c": "Penyelaras", "t": "Penyelaras Sukan dan Permainan (SU JK Sukan/Permainan)", "d": "sukan", "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Ketua · Lompat Tali", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Penolong · Catur (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Ketua · Rumah Merah", "d": "ketuarumah,rumah", "note": null}], "aiman": [{"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Ketua · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Lompat Tali", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Olahraga dan Balapan (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "maizatul": [{"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Ketua · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Catur", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Penolong · Sofbol (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "liyana": [{"c": "Kelab & Persatuan", "t": "Guru Penasihat Bahasa Inggeris", "d": "penasihat", "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Catur", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Catur (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Ketua · Rumah Biru", "d": "ketuarumah,rumah", "note": null}], "zubaiyah": [{"c": "Kelab & Persatuan", "t": "Guru Penasihat Pendidikan Islam", "d": "penasihat", "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Ragbi Rimau", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Olahraga dan Balapan (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "maria": [{"c": "Kelab & Persatuan", "t": "Guru Penasihat Doktor Muda", "d": "penasihat", "note": null}, {"c": "Unit Beruniform", "t": "Guru · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Lompat Tali", "d": "permainan", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "mulian": [{"c": "Jawatankuasa Utama", "t": "Guru Olahraga (MSS)", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Ketua · Ragbi Rimau", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Ketua · Olahraga dan Balapan (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "hafizah": [{"c": "Unit Beruniform", "t": "Guru · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Ketua · Catur", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Catur (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "shamsi": [{"c": "Penyelaras", "t": "Setiausaha JK Unit Beruniform", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Sofbol", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Ragbi Rimau (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "marsita": [{"c": "Unit Beruniform", "t": "Guru · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Catur", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Kriket (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "madiha": [{"c": "Unit Beruniform", "t": "Guru · Puteri Islam", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Catur", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Penolong · Kriket (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "diana": [{"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Lompat Tali", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Kriket (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "fatin": [{"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Catur", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Penolong · Olahraga dan Balapan (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "noorka": [{"c": "Program Khas Integrasi", "t": "Kelab & Persatuan, Ko-akademik, Keselamatan & Kebajikan (PKI)", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Lompat Tali", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Olahraga dan Balapan (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "ummu": [{"c": "Program Khas Integrasi", "t": "Setiausaha Kokurikulum PKI", "d": null, "note": null}, {"c": "Program Khas Integrasi", "t": "Pengakap, Sukan & Permainan, PAJSK/BMI (PKI)", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Pengakap", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Lompat Tali", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Kriket (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "jamsari": [{"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Pemantauan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Ragbi Rimau", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Ketua · Ragbi Rimau (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "farah": [{"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Ragbi Rimau", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Catur (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "ain": [{"c": "Ahli Jawatankuasa", "t": "JK Induk Sukan Sekolah", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Pemantauan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Catur", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Ketua · Catur (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Ketua · Rumah Kuning", "d": "ketuarumah,rumah", "note": null}], "marlissa": [{"c": "Jawatankuasa Utama", "t": "Setiausaha JK Perkhemahan (bersama Pn. Siti Suraya)", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Perkhemahan", "d": null, "note": null}, {"c": "Ahli Jawatankuasa", "t": "JK Induk Pemantauan", "d": null, "note": null}, {"c": "Unit Beruniform", "t": "Guru · Tunas Kadet Remaja Sekolah (TKRS)", "d": "penasihat", "note": null}, {"c": "Sukan / Permainan", "t": "Guru · Sofbol", "d": "permainan", "note": null}, {"c": "Pasukan Sekolah (MSS)", "t": "Guru · Sofbol (MSS)", "d": "pengiring", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}, {"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "rozita": [{"c": "Rumah Sukan", "t": "Guru · Rumah Kuning", "d": "rumah", "note": null}], "norawanis": [{"c": "Rumah Sukan", "t": "Guru · Rumah Biru", "d": "rumah", "note": null}], "syahniza": [{"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "noraini": [{"c": "Rumah Sukan", "t": "Guru · Rumah Merah", "d": "rumah", "note": null}], "azlina": [{"c": "Program Khas Integrasi", "t": "Urusetia Kokurikulum (PKI)", "d": null, "note": null}]}, "U": [{"c": "Unit Beruniform", "n": "Puteri Islam", "k": ["maizatul"], "m": ["marsita", "maria", "mulian", "rossaidah", "liyana", "hafizah", "madiha"], "d": "penasihat"}, {"c": "Unit Beruniform", "n": "Pengakap", "k": ["aiman"], "m": ["zubaiyah", "suraya", "diana", "hairul", "fatin", "noorka", "shafiq", "ummu"], "d": "penasihat"}, {"c": "Unit Beruniform", "n": "Tunas Kadet Remaja Sekolah (TKRS)", "k": ["shahril"], "m": ["shamsi", "jamsari", "farah", "fasihah", "qhairun", "hamiza", "ain", "marlissa"], "d": "penasihat"}, {"c": "Sukan / Permainan", "n": "Ragbi Rimau", "k": ["mulian"], "m": ["jamsari", "farah", "hairul", "rossaidah", "zubaiyah"], "d": "permainan"}, {"c": "Sukan / Permainan", "n": "Catur", "k": ["hafizah"], "m": ["marsita", "maizatul", "madiha", "liyana", "ain", "fatin"], "d": "permainan"}, {"c": "Sukan / Permainan", "n": "Sofbol", "k": ["qhairun"], "m": ["shafiq", "suraya", "shamsi", "fasihah", "shahril", "marlissa"], "d": "permainan"}, {"c": "Sukan / Permainan", "n": "Lompat Tali", "k": ["hamiza"], "m": ["maria", "aiman", "ummu", "diana", "noorka"], "d": "permainan"}, {"c": "Pasukan Sekolah (MSS)", "n": "Sofbol (MSS)", "k": ["qhairun"], "m": ["maizatul", "fasihah", "marlissa"], "d": "pengiring"}, {"c": "Pasukan Sekolah (MSS)", "n": "Ragbi Rimau (MSS)", "k": ["jamsari"], "m": ["hairul", "rossaidah", "shamsi"], "d": "pengiring"}, {"c": "Pasukan Sekolah (MSS)", "n": "Catur (MSS)", "k": ["ain"], "m": ["hamiza", "liyana", "farah", "hafizah"], "d": "pengiring"}, {"c": "Pasukan Sekolah (MSS)", "n": "Olahraga dan Balapan (MSS)", "k": ["mulian"], "m": ["fatin", "suraya", "noorka", "aiman", "zubaiyah"], "d": "pengiring"}, {"c": "Pasukan Sekolah (MSS)", "n": "Kriket (MSS)", "k": ["shafiq"], "m": ["madiha", "ummu", "marsita", "diana"], "d": "pengiring"}, {"c": "Rumah Sukan", "n": "Rumah Kuning", "k": ["ain"], "m": ["zaki", "mulian", "hafizah", "fasihah", "suraya", "madiha", "aiman", "marlissa", "rozita"], "d": "rumah"}, {"c": "Rumah Sukan", "n": "Rumah Biru", "k": ["liyana"], "m": ["rohaizah", "shamsi", "farah", "maizatul", "ummu", "zubaiyah", "diana", "shafiq", "norawanis", "fatin"], "d": "rumah"}, {"c": "Rumah Sukan", "n": "Rumah Merah", "k": ["hamiza"], "m": ["hafizul", "jamsari", "marlissa", "marsita", "maria", "rossaidah", "noorka", "syahniza", "noraini"], "d": "rumah"}]},{N,R,U}=D;
+const T={
+pk:["Penolong Kanan Kokurikulum",`Merancang aktiviti kokurikulum sekolah (jangka panjang / pendek)
+Mengadakan mesyuarat sekurang-kurangnya 2 kali setahun
+Menentukan peraturan kokurikulum sekolah
+Menentukan takwim dan jadual aktiviti
+Memastikan penglibatan pelajar menyeluruh
+Memastikan sekolah menyertai kegiatan peringkat daerah / negeri / kebangsaan
+Memastikan guru mematuhi takwim dan jadual kokurikulum
+Menentukan tarikh Sukan Sekolah, Merentas Desa, Hari Kokurikulum dan kegiatan lain
+Menilai aktiviti, membuat laporan tahunan dan mengemas kini Buku Rekod Aktiviti Kokurikulum
+Memastikan sukan untuk semua dan sukan untuk elit dilaksanakan
+Membuat anggaran perbelanjaan dan menentukan peruntukan kewangan
+Memberi pengiktirafan kepada guru dan pelajar cemerlang`],
+sukan:["Penyelaras Sukan dan Permainan",`Menyelaras aktiviti, latihan dan pertandingan antara rumah dan sekolah
+Menyediakan takwim dan jadual aktiviti sukan
+Membantu Pengetua mengagih tugas guru dalam olahraga dan permainan
+Menetapkan pelajar baru dan lama dalam Rumah Sukan
+Menyediakan anggaran belanjawan tahunan aktiviti dan peralatan
+Menyelaras penyertaan sekolah dalam sukan luar
+Mengurus dan menjaga keselamatan peralatan sukan
+Mengemas kini buku stok dan inventori peralatan
+Menyediakan peraturan penggunaan peralatan dan kemudahan
+Menyediakan laporan lengkap aktiviti sukan dalam dan luar sekolah
+Berbincang dengan Guru Besar / PK HEM / PK Kokurikulum
+Merekod pencapaian cemerlang dalam Buku Rekod Aktiviti Kokurikulum
+Merancang kursus pendek untuk AJK tertinggi persatuan / kelab / unit beruniform
+Menetapkan ketua guru rumah dan guru rumah
+Menyimpan rekod lengkap perlawanan (tarikh, jenis, pasukan, tempat, keputusan)
+Mencadangkan nama Olahragawan sekolah`],
+ketuarumah:["Ketua Rumah Sukan",`Memastikan senarai ahli Rumah Sukan (guru dan pelajar) lengkap
+Mengagihkan tugas kepada semua ahli rumah
+Membentuk jawatankuasa rumah dalam kalangan pelajar
+Menjalankan mesyuarat agung rumah sukan
+Menentukan guru rumah sebagai pengadil peringkat sekolah
+Berbincang dengan Penyelaras Sukan / PK Kokurikulum jika ada masalah
+Memastikan laporan aktiviti Rumah Sukan disediakan
+Melaporkan pencapaian cemerlang pelajar kepada penyelaras sukan
+Menetapkan tugas guru rumah
+Menjadi penasihat kewangan dan kebajikan ahli rumah
+Mengambil tindakan terhadap ahli yang tidak mengikut peraturan`],
+rumah:["Guru Rumah Sukan",`Mengurus latihan rumah sukan pada hari yang ditetapkan
+Hadir waktu latihan; kedatangan dicatat dalam Buku Kehadiran
+Memilih dan melatih pasukan untuk pertandingan antara rumah
+Menghantar nama peserta berpotensi untuk wakil sekolah
+Merekod kedatangan pelajar dan mengambil tindakan terhadap yang tidak hadir
+Mengawasi keselamatan pelajar waktu latihan
+Menyemai semangat kesukanan
+Berbincang dengan Ketua Rumah untuk tingkatkan prestasi
+Mematuhi arahan Ketua Rumah
+Mencadangkan peralatan yang patut dibeli pada hujung tahun`],
+permainan:["Guru Permainan",`Membentuk jawatankuasa pasukan permainan sekolah
+Melatih pelajar mengikut jadual untuk tingkatkan kemahiran dan minat
+Mendapatkan khidmat nasihat pakar permainan
+Memastikan undang-undang permainan dipatuhi
+Memilih dan melatih pasukan sekolah mengikut takwim
+Menganjurkan perlawanan antara rumah / kelas / sekolah
+Mengurus pengangkutan ke pertandingan luar dan memastikan pelajar diinsuranskan
+Mengurus surat kebenaran ibu bapa / penjaga
+Melapor keputusan pertandingan kepada Penyelaras Sukan
+Menyediakan anggaran perbelanjaan kepada SU Sukan dan Permainan
+Memastikan peralatan, pakaian, minuman, kenderaan dan ubatan mencukupi
+Merancang aktiviti tahunan bersama guru Rumah Sukan
+Menilai dan meningkatkan prestasi pasukan sekolah
+Merekod pemain dan pasukan cemerlang
+Mengawasi latihan dan pertandingan pasukan
+Menjaga kebajikan pemain (minuman, kecederaan dan sebagainya)`],
+penyelaras:["Penyelaras Persatuan / Kelab / Unit Beruniform",`Mengatur dan menyelia perjalanan persatuan / kelab / unit beruniform
+Menyediakan jadual perjumpaan dan mesyuarat
+Menyelaras semua aktiviti
+Menyediakan borang kebenaran ibu bapa / penjaga
+Memastikan aktiviti, surat dan minit difailkan
+Memastikan perlembagaan dan minit mesyuarat agung direkod
+Memastikan mesyuarat agung dan pemilihan AJK diadakan setiap tahun
+Mengurus Buku / Kad Kokurikulum (agih kepada guru kelas, kutip pada akhir tahun)
+Menyediakan borang keahlian, senarai AJK, buku laporan dan fail
+Mengumpul rancangan tahunan pada awal tahun
+Mengumpul laporan tahunan dan buku kegiatan
+Membuat laporan tahunan keseluruhan
+Menyediakan anggaran perbelanjaan setahun`],
+pengiring:["Guru Pengiring Pertandingan (bila mengiring pasukan)",`Memastikan keselamatan sebelum, semasa dan selepas pertandingan
+Mengawasi latihan dan pertandingan pasukan
+Menentukan peraturan pertandingan yang disertai
+Memastikan pakaian, minuman, kenderaan, ubatan dan peruntukan mencukupi
+Mengurus pengangkutan dan memastikan pelajar diinsuranskan
+Melapor keputusan kepada Penyelaras Sukan dan Permainan
+Menyediakan anggaran perbelanjaan kepada SU Kokurikulum
+Menilai dan meningkatkan prestasi pasukan
+Mencatat penglibatan setiap pelajar dan serah laporan kepada SU Kokurikulum
+Menjalankan tugas lain yang diarahkan Guru Besar`],
+penasihat:["Guru Penasihat Kelab / Persatuan",`Membentuk jawatankuasa persatuan / kelab
+Memastikan aktiviti selaras dengan objektif sekolah / JPN
+Memastikan ada peraturan / perlembagaan
+Memastikan jawatankuasa menjalankan tugas
+Merancang aktiviti tahunan bersama pelajar dan serah kepada Penyelaras
+Memastikan aktiviti mengikut jadual
+Merancang strategi peningkatan persatuan / kelab
+Membuat anggaran pendapatan dan perbelanjaan
+Mengurus kewangan, harta benda dan peralatan
+Memastikan minit mesyuarat dan laporan difailkan
+Melapor perkembangan kepada PK HEM / PK Kokurikulum
+Bekerjasama menjayakan Hari Kokurikulum, Hari Sukan, Hari Guru dan lain-lain
+Mengurus surat-menyurat kegiatan luar
+Menggunakan papan kenyataan sepenuhnya
+Memastikan tiada unsur subversif dalam kalangan ahli
+Mencadangkan ahli yang layak menerima sijil penghargaan
+Mengadakan Mesyuarat Agung pada minggu ke-3 Januari
+Serah perlembagaan, senarai AJK, senarai ahli dan rancangan tahunan kepada SU Kokurikulum
+Membimbing pelajar menyiapkan laporan dalam seminggu selepas kegiatan
+Menempah bas sekolah jika perlu
+Mengiringi rombongan, atau cari wakil
+Menjalankan tugas lain dari semasa ke semasa`],
+majlis:["Majlis Sukan Sekolah",`Memastikan objektif sukan sekolah tercapai
+Merancang aktiviti sukan jangka panjang / pendek
+Mengenal pasti T.O.V dan merancang aktiviti
+Merancang strategi peningkatan penglibatan
+Menggunakan sepenuhnya kepakaran sukan di sekolah
+Meningkatkan kemahiran guru melalui klinik sukan
+Menambah kepakaran melalui kursus dalaman / luaran
+Memastikan peraturan keselamatan aktiviti wujud`]};
+const LOC={"Puteri Islam":"Kelas","Pengakap":"Kelas","Tunas Kadet Remaja Sekolah (TKRS)":"Kelas","Catur":"Kelas","Sofbol":"Dewan Terbuka","Ragbi Rimau":"Padang","Lompat Tali":"Gelanggang Terbuka"};
+const rabu=`01-13 b1|01-20 p|01-27 s|02-03 b2|03-17 p|03-24 s|03-31 b3|04-07 p|04-14 s|04-21 b4|04-28 p|05-05 s|05-12 b5|06-09 p|06-16 s|06-23 b6|06-30 p|07-07 s|07-14 b7|07-21 p|07-28 s|08-04 b8|08-11 p|08-18 s|08-25 b9|09-08 p|09-15 s|09-22 b10|09-29 p|10-06 s|10-13 b11|10-20 p|10-27 s|11-03 b12|11-10 p|11-17 s`.split("|").map(x=>{const[d,k]=x.split(" ");return{d:"2027-"+d,t:k=="p"?"Persatuan":k=="s"?"Sukan":"Unit Beruniform ("+k.slice(1)+")"}});
+const himpun=[["01-11","TKRS","shahril"],["02-15","PPIM","maizatul"],["03-15","Pengakap","aiman"],["04-05","TKRS","shahril"],["05-03","PPIM","maizatul"],["06-14","Pengakap","aiman"],["07-05","TKRS","shahril"],["08-09","PPIM","maizatul"],["09-06","Pengakap","aiman"],["10-04","TKRS","shahril"],["11-08","PPIM","maizatul"]].map(([d,u,w])=>({d:"2027-"+d,u,w}));
+const takwim=[["Januari","Pendaftaran ahli kelab/persatuan; agihan murid Rumah Sukan; Mesyuarat Koku kali 1; Mesyuarat Agung; Merentas Desa","14 Jan (sekolah)"],["Februari","Pendaftaran ahli; Mesyuarat Agung unit/persatuan/permainan",""],["Mac","Aktiviti Panitia Pendidikan Islam (Ramadan)",""],["April","Latihan ko-akademik, ragbi, catur, sofbol; aktiviti koku setiap Rabu; Kejohanan Olahraga Sekolah","10 April (sekolah)"],["Mei","Latihan ko-akademik; Kem SEGAK 1; Mesyuarat Koku kali 2; Hari Guru",""],["Jun","Aktiviti koku; Perkhemahan Madani","12 Jun (sekolah)"],["Julai","Aktiviti koku; latihan catur dan bola sepak","14–17 Julai (daerah)"],["Ogos","Latihan ko-akademik dan olahraga; pelancaran Bulan Kemerdekaan & pertandingan kelab akademik","14 Ogos (sekolah)"],["September","Aktiviti koku; penutup Bulan Kebangsaan & Hari Malaysia; Mesyuarat Koku kali 3","15 Sept (sekolah)"],["Oktober","Aktiviti koku; Kem SEGAK 2",""],["November","Aktiviti koku",""],["Disember","Pertandingan antara kelas (Tahun 6); Mesyuarat Koku kali 4; penyeliaan stor sukan; penilaian pelaporan; agihan tugas & perancangan 2028",""]];
+const BUL="Jan Feb Mac Apr Mei Jun Jul Ogo Sep Okt Nov Dis".split(" ");
+const tk=d=>+d.slice(8)+" "+BUL[+d.slice(5,7)-1]+" "+d.slice(0,4);
+const today=new Date().toLocaleDateString("en-CA");
+const $=s=>document.querySelector(s);
+const ol=k=>`<details><summary>Tugas: ${T[k][0]} (${T[k][1].split("\n").length})</summary><ol>${T[k][1].split("\n").map(x=>`<li>${x}</li>`).join("")}</ol></details>`;
+const names=Object.keys(N).sort((a,b)=>N[a].replace(/^\S+ (Hj\. )?/,"").localeCompare(N[b].replace(/^\S+ (Hj\. )?/,"")));
+let tab="saya",who=null;try{const s=localStorage.getItem("guru");if(N[s])who=s}catch(e){}
+function pick(k){who=k;tab="saya";try{k?localStorage.setItem("guru",k):localStorage.removeItem("guru")}catch(e){}draw();scrollTo(0,0)}
+function list(q){q=q.toLowerCase();const m=names.filter(k=>N[k].toLowerCase().includes(q));$("#names").innerHTML=m.map(k=>`<button data-k="${k}">${N[k]}</button>`).join("")||"<p>Tiada nama sepadan. Cuba sebahagian nama sahaja.</p>"}
+function saya(){
+ if(!who){$("#view").innerHTML=`<label for="q">Cari nama anda</label><input id="q" placeholder="Contoh: Shahril" autocomplete="off"><div id="names" class="names card"></div>`;$("#q").oninput=e=>list(e.target.value);list("");return}
+ const roles=R[who],used=new Set(),seen=new Set();
+ const cards=roles.map(r=>{let h=`<div class="card"><div class="c">${r.c}</div><h3>${r.t}</h3>`;
+  const unit=r.t.split(" · ")[1];if(LOC[unit])h+=`<div>Lokasi: ${LOC[unit]}</div>`;
+  (r.d?r.d.split(","):[]).forEach(k=>{if(!seen.has(k)){seen.add(k);h+=ol(k)}else h+=`<div class="c">Tugas ${T[k][0]}: lihat di atas</div>`});
+  if(unit&&r.c=="Unit Beruniform")h+=`<div class="c">Buku tiada senarai khusus guru unit beruniform; senarai penasihat kelab turut menyebut unit beruniform.</div>`;
+  return h+"</div>"}).join("");
+ const next=rabu.filter(x=>x.d>=today).slice(0,4),mine=himpun.filter(x=>x.w==who&&x.d>=today);
+ let extra="";
+ if(who=="marlissa")extra=`<div class="note">Buku menyenaraikan nama ini dalam Rumah Kuning <b>dan</b> Rumah Merah. Sila sahkan dengan PK Kokurikulum.</div>`;
+ $("#view").innerHTML=`<button data-back class="u" style="border:0;background:none;padding:0;cursor:pointer;color:var(--blue)">← Tukar nama</button><h2>${N[who]}</h2><div class="c">${roles.length} jawatan / tugasan</div>${extra}${cards}
+ ${mine.length?`<h2>Perhimpunan yang anda selaras</h2><div class="card"><table>${mine.map(x=>`<tr><td>${tk(x.d)}</td><td>${x.u}</td></tr>`).join("")}</table></div>`:""}
+ <h2>Aktiviti Rabu seterusnya</h2><div class="card"><table>${next.map(x=>`<tr><td>${tk(x.d)}</td><td>${x.t}</td></tr>`).join("")||"<tr><td>Tiada lagi untuk 2027.</td></tr>"}</table></div>`;
+}
+function unit(){let c="";$("#view").innerHTML=U.map(x=>{const h=x.c!=c?`<h2>${c=x.c}</h2>`:"";const li=(w,k)=>`<li><a class="u" data-k="${w}">${N[w]}</a>${k?" <b>(Ketua)</b>":""}</li>`;return h+`<div class="card"><details><summary>${x.n} · ${x.k.length+x.m.length} guru</summary><ol>${x.k.map(w=>li(w,1)).join("")}${x.m.map(w=>li(w)).join("")}</ol></details></div>`}).join("")+`<h2>Kelab & Persatuan</h2><div class="card"><table>${[["Bahasa Inggeris","liyana"],["STEM","fasihah"],["Pendidikan Islam","zubaiyah"],["Doktor Muda","maria"]].map(([n,w])=>`<tr><td>${n}</td><td><a class="u" data-k="${w}">${N[w]}</a></td></tr>`).join("")}</table></div>`}
+function jadual(){$("#view").innerHTML=`<h2>Perjumpaan hari Rabu</h2><div class="note">Buku ini memberi dua masa berbeza: <b>4.00–6.00 petang</b> (dasar, ms. 6) dan <b>3.00–5.00 petang</b> (jadual, ms. 23–24). Sila sahkan dengan PK Kokurikulum.</div>
+<div class="card"><table><tr><th>Masa (ms. 23–24)</th><th>Perkara</th></tr><tr><td>3.00–4.30</td><td>Aktiviti (teori / praktikal)</td></tr><tr><td>4.30–4.50</td><td>Rehat / solat</td></tr><tr><td>4.50–5.00</td><td>Penutup</td></tr></table></div>
+<div class="card"><details open><summary>Takwim tahunan 2027</summary><table>${takwim.map(([b,a,t])=>`<tr><th>${b}</th><td>${a}${t?`<br><b>${t}</b>`:""}</td></tr>`).join("")}</table></details></div>
+<div class="card"><details><summary>Semua tarikh Rabu</summary><table><tr><td>4–8 Jan 2027</td><td>Program Transisi / PMD</td></tr>${rabu.map(x=>`<tr><td>${tk(x.d)}</td><td>${x.t}</td></tr>`).join("")}</table></details></div>
+<div class="card"><details><summary>Perhimpunan unit beruniform</summary><table>${himpun.map(x=>`<tr><td>${tk(x.d)}</td><td>${x.u}</td><td>${N[x.w]}</td></tr>`).join("")}</table></details></div>`}
+function tugas(){$("#view").innerHTML=Object.keys(T).map(k=>`<div class="card">${ol(k)}</div>`).join("")}
+const TABS={saya:["Tugas Saya",saya],unit:["Unit",unit],jadual:["Takwim",jadual],tugas:["Senarai Tugas",tugas]};
+function draw(){$("#nav").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k==tab}">${v[0]}</button>`).join("");TABS[tab][1]()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k],[data-t],[data-back]");if(!b)return;if(b.dataset.k)pick(b.dataset.k);else if(b.dataset.t){tab=b.dataset.t;draw()}else pick(null)});
+draw();
+</script></body></html>
